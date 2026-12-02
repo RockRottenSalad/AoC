@@ -2,7 +2,6 @@ module Main where
 
 import Data.List
 import Data.Maybe (fromJust, mapMaybe)
-import Data.Char (isSpace)
 
 type Color = Int
 
