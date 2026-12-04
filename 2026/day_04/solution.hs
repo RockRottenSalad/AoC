@@ -1,6 +1,6 @@
 module Main where
 
-import Data.Maybe (isNothing, isJust, fromJust)
+import Data.Maybe (fromJust)
 import Data.List
 import qualified Data.IntMap.Strict as M
 
