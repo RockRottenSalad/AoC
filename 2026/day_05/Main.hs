@@ -67,13 +67,11 @@ pushButton' button number = if number' > 9999 then number else number'
 part2 :: [Button] -> Int
 part2 bs = sum $ aux 0 Set.empty
            where
-           aux y s
-            | y > 9999 = s
-            | otherwise = let
-                          results = filter (\y -> Set.notMember y s) $ map (\b -> pushButton' b y) bs
-                          s' = Set.union s (Set.fromList results)
-                          s'' = foldl (\s' y' -> aux y' s') s' results
-                          in s''
+           aux y s = let
+                     results = filter (\y -> Set.notMember y s) $ map (\b -> pushButton' b y) bs
+                     s' = Set.union s (Set.fromList results)
+                     s'' = foldl (\s' y' -> aux y' s') s' results
+                     in s''
 
 readInput :: IO([Button])
 readInput = getContents >>= \x -> return $ (fst $ fromJust $ parse parseButtons x)
