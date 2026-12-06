@@ -17,7 +17,7 @@ adj g v = g M.! v
 vertices :: Graph -> [Vertex]
 vertices g = M.keys g
 
-addEdge :: Graph -> (Vertex, Vertex)-> Graph
+addEdge :: Graph -> (Vertex, Vertex) -> Graph
 addEdge g (u, v) = M.insert v (u : vadj) $ M.insert u (v : uadj) g
                    where
                    uadj = M.findWithDefault [] u g
@@ -67,8 +67,8 @@ part2 g v us = answer
 
                furthestDist = maximum $ map (cost M.!) otherCorners
                width = furthestDist `div` 2
-               [(aCord, otherCord)] = filter (\((y1, x1), (y2, x2)) -> (abs (y1-y2) == width) || (abs (x1-x2) == width)) $ zip possibleACoords possibleOtherCoords
-               [answer] = possibleCoords g v ((cornerA, aCord) : (otherCorner, otherCord) : us)
+               [(aCoord, otherCoord)] = filter (\((y1, x1), (y2, x2)) -> (abs (y1-y2) == width) || (abs (x1-x2) == width)) $ zip possibleACoords possibleOtherCoords
+               [answer] = possibleCoords g v ((cornerA, aCoord) : (otherCorner, otherCoord) : us)
 
 possibleCoords :: Graph -> Vertex -> [(Vertex, Coord)] -> [Coord]
 possibleCoords g v us = coord
